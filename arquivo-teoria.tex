@@ -549,7 +549,9 @@
 		\includegraphics[width=6cm]{imagens/C2_resultado_ordenacao_selecao_musicas}
 	\end{center}
 	
-	Agora, vamos analisar o tempo de execução disso. Para encontrar o artista com maior número de plays, você precisaria verificar cada item da lista. Isso tem tempo de execução de O(n). A questão é que conforme verificamos os elementos da lista, vão sobrando cada vez menos elementos, então na primeira passada, por exemplo temos $n$, depois demos $n - 1$, $n - 2$.. até sobrar somente 1 elemento na lista para passar. Isso é uma progressão arimética, onde o resultado é: $n*(n -1)/2$. Quando resolvemos esse resultado, chegaremos em $(n² - n)/2$. Se tratando da notação Big-O, vamos ignorar o $-n$ e o $1/2$, restando apenas $n²$  \\
+	Agora, vamos analisar o tempo de execução disso. Para encontrar o artista com maior número de plays, você precisaria verificar cada item da lista e para obter a lista final ordenada, você precisará realizar esse processo de percorrer $n$ itens na lista $n$ vezes, sendo um tempo de execução de O($n^{2}$) portanto. \\
+	
+	Você deve estar se perguntando o porquê, já que, conforme verificamos os elementos da lista, vão sobrando cada vez menos elementos, então na primeira passada, por exemplo temos $n$, depois demos $n - 1$, $n - 2$.. até sobrar somente 1 elemento na lista para passar. Isso é uma progressão arimética, onde o resultado é: $n*(n -1)/2$. Quando resolvemos esse resultado, chegaremos em $(n² - n)/2$. Se tratando da notação Big-O, vamos ignorar o $-n$ e o $1/2$, restando apenas $n^{2}$  \\
 	
 	A ordenação por seleção é um algoritmo bom, mas não é muito rápido. O quicksort é um algoritmo de ordenação mais rápido, que tem tempo de execução de apenas O($n\log_{n}$) e será falado no capítulo 4.
 	

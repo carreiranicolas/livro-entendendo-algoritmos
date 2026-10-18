@@ -6,4 +6,4 @@ o meio da lista de nomes instantaneamente. Sabendo disso, você implementaria co
 
 R: Eu faria essa implementação por array, pois sabendo que nas listas encadeadas, para ter acesso ao meio dela, eu teria
 que realizar uma iteração até o meio dessa lista e no array eu posso simplesmente calcular qual é o meio dele e acessá-lo
-diretamente, o que seria algo bem mais rápido
+diretamente, o que seria algo bem mais rápido (RESPOSTA CORRETA)

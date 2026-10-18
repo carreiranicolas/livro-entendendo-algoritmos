@@ -1,0 +1,5 @@
+Na verdade, o Facebook não usa nem arrays nem listas encadeadas para armazenar informações. Vamos considerar uma estrutura híbrida: um array de listas encadeadas. Você tem um array com 26 slots. Cada slot aponta para uma lista encadeada. Por exemplo, o primeiro slot do array aponta para uma lista encadeada que contém os usuários que começam com a letra A. O segundo slot contém uma lista encadeada que contém os usuários que começam com a letra B, e assim por diante.
+
+Compare essa estrutura hibrida com arrays e listas encadeadas. É mais lento ou mais rápido fazer inserções e eliminações nesse caso?
+
+R: Comparada a arrays, fazer inserções e deleções é bem mais rápido, pois as inserções e deleções seguiriam os padrões da lista encadeada. Falando de acesso, há uma melhora também, porque ao invés de ter uma única lista encadeada onde teríamos que seguir usuário a usuário para encontrar aquele que queremos, podemos acessar a lista encadeada referente à primeira letra do nome do usuário que queremos e deixar um pouco mais rápido o processo de busca, sendo então um processo mais lento que arrays, mas um pouco mais rápido que listas encadeadas. (RESPOSTA CORRETA)

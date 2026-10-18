@@ -2,4 +2,4 @@ Forneça o Big O
 
 Você tem um número de telefone e deseja encontrar o dono dele em uma agenda telefonica (Dica: ele deve procurar pela agenda inteira)
 
-R: Esse seria uma caso de O(n), pois no pior do caso teríamos que ver todos os números da agenda para encontrar seu dono
+R: Esse seria uma caso de O(n), pois no pior do caso teríamos que ver todos os números da agenda para encontrar seu dono (RESPOSTA CORRETA)

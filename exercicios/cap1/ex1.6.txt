@@ -3,3 +3,5 @@ Forneça o Big O
 Você quer ler os números apenas das pessoas da agenda telefonica que começam com A
 
 R: 
+
+REPOSTA CORRETA: O(n). Você pode pensar em algo como O(n/26), mas não consideramos constantes, ficando apenas O(n/26)

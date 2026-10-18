@@ -7,4 +7,4 @@ R: Considerando a tabela de tempo de execução para operações básicas, as li
 pois normalmente tem um tempo de execução de O(1) tanto para inserção quanto para eliminação de elementos, então eu
 utilizaria as listas. Outro ponto é que o garçom está o tempo todo adicionando pedidos ao começo da lista de pedidos.
 Isso para a implementação em array seria muito ruim, pois teríamos que ficar movendo o tempo todo os elementos posteriores.
-Por fim, outro ponto é que se tivermos MUITOS pedidos, pode ter a situação onde não temos mais espaços contiguos na memória.
+Por fim, outro ponto é que se tivermos MUITOS pedidos, pode ter a situação onde não temos mais espaços contiguos na memória. (RESPOSTA CORRETA)

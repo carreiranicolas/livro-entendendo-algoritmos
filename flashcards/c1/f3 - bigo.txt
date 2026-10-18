@@ -1,0 +1,6 @@
+BigO é uma forma de ver o quão rápido é um algoritmo. 
+
+O BigO estabelece o tempo de execução para a pior hipótese, então no caso da pesquisa simples, na lista telefonica, se temos 100 contatos, para calcular seu bigO, sempre utilizaríamos do pior caso, onde teríamos que percorrer os contatos
+
+
+

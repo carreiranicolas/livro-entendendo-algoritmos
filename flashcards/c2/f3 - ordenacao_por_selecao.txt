@@ -1,0 +1,3 @@
+O algoritmo ordenação por seleção consiste em pegar dados não ordenados, iterar sobre eles e ir inserindo em uma nova lista, para que eles fiquem ordenados. Exemplo: pegar uma lista com plays em musicas, iterar sobre ela e colocar na lista o maior e depois ir repetindo o processo (se quisermos ordenar do menor pro maior, bastaria pegar o menor)
+
+É um algoritmo com tempo de execução de O(n²)

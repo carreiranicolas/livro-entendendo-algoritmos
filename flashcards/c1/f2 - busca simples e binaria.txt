@@ -1,0 +1,5 @@
+Para utilizar de exemplo: Lista telefonica
+
+Na pesquisa simples, iriamos 1 contato a 1. Então, em uma lista de 100 contatos e sendo Zelda o último contato, teríamos que realizar 100 operações para encontrar esse contato
+
+Na pesquisa binária, pegamos a partir do meio da lista, se a letra vem depois do que está no meio da lista, desconsideramos tudo do meio para baixo e vamos trabalhar com uma lista reduzida que se iniciará em meio + 1. 

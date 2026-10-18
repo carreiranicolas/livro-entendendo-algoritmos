@@ -2,4 +2,4 @@ Forneça o Big O
 
 Você tem um nome e desejo encontrar o número de telefone para esse nome em uma agenda telefônica
 
-R: Vendo nome a nome na lista, teríamos um Big O de O(n). Utilizando o método de pesquisa binária, teríamos um O(log n)
+R: Vendo nome a nome na lista, teríamos um Big O de O(n). Utilizando o método de pesquisa binária, teríamos um O(log n) (RESPOSTA CORRETA)

@@ -1,0 +1,9 @@
+O problema do caxeiro viajante consiste em encontrar a distancia minima para percorrer pontos. Exemplo:
+Temos 3 cidades e queremos encontrar a distancia minima entre elas
+
+Para resolver isso, iremos permutar as 3 cidades (3! = 6), obtendo 6 trajetos distintos e assim, selecionando aquele com a menor distancia
+
+
+O algoritmo do caxeiro viajante dem BigO(n!), então é um algoritmo que cresce muito rapidamente e não há muito que fazer quanto a isso
+
+

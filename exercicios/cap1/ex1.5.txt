@@ -2,4 +2,4 @@ Forneça o Big O
 
 Você quer ler o número de cada pessoa da agenda telefônica
 
-R: Esse caso, é um claro O(n), pois estamos lendo todos os números da agenda telefônica
+R: Esse caso, é um claro O(n), pois estamos lendo todos os números da agenda telefônica (RESPOSTA CORRETA)

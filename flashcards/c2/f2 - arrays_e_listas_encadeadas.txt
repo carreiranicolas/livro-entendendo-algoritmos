@@ -1,0 +1,8 @@
+Um array é um espaço contiguo na memória onde podemos armazenar várias coisas. 
+
+Listas encadeadas é quando temos um item que aponta para o próximo.
+
+
+O grande problema dos arrays é que por ser contiguo, precisamos ter espaço para aquele numero de slots. Por outro lado, a recuperação de dados em arrays é bem eficaz, pois podemos acessar pelo indice, tendo assim um O(1), porém operações de inserções (ambas O(n)) são péssimas, pois se inserirmos no inicio ou no meio do array, precisamos mover todos os elementos seguintes. Na deleção é a mesma cosia (deletar no inicio ou no meio, por exemplo)
+
+Nas listas encadeadas, operações de inserção e deleção são bem rápidas (O(1)), pois basta mudar a referencia do item anterior (ou ele apontará para um novo elemento, ou deixará de apontar), porém operações de busca são mais lentas, pois imagine que queremos acessar um item no meio da lista encadeada, teremos que passar por todos os anteriores (O(n)). Uma observação: operações de inserção e deleção em listas encadeadas são rápidas desde que possamos acessar o elemento instantaneamente.

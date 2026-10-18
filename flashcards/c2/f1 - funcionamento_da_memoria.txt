@@ -1,0 +1,1 @@
+A memória do nosso computador funciona como gavetas, onde podemos armazenar coisas. Essas gavetas possuem endereços.
