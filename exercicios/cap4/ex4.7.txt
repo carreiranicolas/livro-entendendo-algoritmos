@@ -1,0 +1,3 @@
+Quanto tempo, em notação Big O para duplicar apenas o primeiro elemento do array (duplicar está no sentido de multiplicar por dois aqui)
+
+R: Seria um tempo de O(1), pois sabendo a posição no array, a recuperação seria um O(1), seria direta. A partir disso seria só fazer uma operação.

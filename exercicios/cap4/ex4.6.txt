@@ -1,0 +1,5 @@
+Quanto tempo, em notação Big O para duplicar o valor de cada elemento em um array (duplicar está no sentido de multiplicar por 2)
+
+R: Levaria um tempo de O(n), pois é executada uma operação para cada elemento do array.
+
+(CORRIGIDO)

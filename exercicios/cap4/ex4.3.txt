@@ -1,0 +1,18 @@
+def maior(lista_numeros: list):
+
+    if len(lista_numeros) == 1:
+        return lista_numeros[0]
+    
+    numero = lista_numeros.pop(0)
+
+
+    if numero > maior(lista_numeros):
+        lista_numeros[0] = numero
+        return numero
+    else:
+        return maior(lista_numeros)
+        
+
+OBS: O código pode ser encontrado em exemplos/cap4/ex4_maior_valor_lista.py
+
+

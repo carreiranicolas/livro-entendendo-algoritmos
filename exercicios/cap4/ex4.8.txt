@@ -1,0 +1,5 @@
+Quanto tempo, em notação Big O para criar uma tabela de multiplicação para todos os elementos do array. Caso seu array seja [2, 3, 7, 8, 10], você primeiro multiplicará cada um por 2, depois por 3, 7..
+
+R: Levaria um tempo de O(n²), pois, tendo n elementos, teriamos n multiplicações. Sendo assim, percorreriamos a lista n vezes, onde em cada vez que percorremos, percorreriamos ela novamente para multiplicar cada um dos elementos n pelo elemento da vez. nxn
+
+(CORRIGIDO)

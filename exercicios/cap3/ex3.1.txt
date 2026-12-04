@@ -1,0 +1,5 @@
+Suponha que tenhamos uma pilha de chamada com sauda2 no topo (nome:maggie) e sauda embaixo (nome: maggie), quais informações podemos tirar apenas baseando nesta pilha de chamada?
+
+R: Podemos dizer que a função sauda está parcialmente completa e que estamos aguardando o retorno da chamada da função sauda2.
+
+(CORRETO)

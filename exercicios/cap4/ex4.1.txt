@@ -1,0 +1,28 @@
+Escreva o código da função soma vista no exemplo 2 de dividir para conquistar:
+
+
+R: def soma(lista_numeros: list):
+    if len(lista_numeros) == 1:
+        return lista_numeros[0]
+
+    if len(lista_numeros) == 0:
+        return 0
+
+    numero = lista_numeros.pop(0)
+
+    return numero + soma(lista_numeros)
+    
+   
+OBS: O código também pode ser encontrado em exemplos/cap4/ex2_soma_dc.py
+
+(CORRETO, mas há a alternativa do livro abaixo)
+
+def soma(lista):
+    if lista == []:
+    	return 0
+    return lista[0] + soma(lista[1:])
+    
+
+	
+    
+

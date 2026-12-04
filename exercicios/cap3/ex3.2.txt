@@ -1,0 +1,5 @@
+O que acontece com a pilha quando a função recursiva fica executando infinitamente
+
+R: Daria um erro conhecido como "StackOverFlow". É quando nossa pilha está tão cheia que a memória não suporta mais, levando a esse erro.
+
+(CORRETO)

@@ -1,0 +1,21 @@
+Escreva uma função recursiva que conte o numero de itens em uma lista
+
+
+R: def contador(lista_numeros: list):
+    if len(lista_numeros) == 0:
+        return 0
+
+    lista_numeros.pop()
+
+    return 1 + contador(lista_numeros)
+    
+    
+OBS: O código pode ser encontrado em exemplos/cap4/ex3_contador_recursivo.py
+
+(CORRETO, mas também tem a alternativa do livro)
+
+def conta(lista):
+    if lista == []:
+        return 0
+
+    return 1 + conta(lista[1:])

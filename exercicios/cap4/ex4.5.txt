@@ -1,0 +1,7 @@
+Quanto tempo, em notação Big O para imprimir o valor de cada elemento em um array
+
+R: Levaria O(n), pois percorreriamos todo o array para imprimir cada um de seus itens. Tempo linear. 
+
+(CORRETO)
+
+

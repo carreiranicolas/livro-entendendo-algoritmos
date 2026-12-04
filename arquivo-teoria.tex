@@ -609,13 +609,560 @@
 	
 	\section{Sobre a recursão}
 	
+	A recursão ocorre quando uma função chama a si mesma. Para entender melhor, vamos utilizar um exemplo: \\
+	
+	Nós temos uma caixa principal onde dentro dela temos outras caixas, que podem ter outras caixas dentro. Nosso objetivo é encontrar uma chave dentro de alguma dessas caixas. Poderiamos, para isso implementar esse algoritmo de duas formas \\
+	
+	1 - Loop While: A ideia seria pegar a caixa principal e montar a pilha, então, enquanto a pilha de caixas não tiver vazia, cada caixa na pilha seria pega e analisada. Se dentro da caixa analisada houvesse uma caixa, iriamos adicionar essa caixa na pilha para ser analisada posteriormente, se não, acharíamos a chave. Veja o código:
+	
+	\begin{verbatim}
+		def procure_pela_chave(caixa_principal):
+			pilha = caixa_principal.crie_uma_pilha_para_buscar()
+			while pilha is not vazia:
+				caixa = pilha.pegue_caixa()
+				for item in caixa:
+					if item.e_uma_caixa():
+						pilha.append(item)
+					elif item.e_uma_chave():
+						print("Achei a chave!")
+	\end{verbatim}
+	
+	2 - Recursão: Com a recursão, o algoritmo ficaria extremamente mais simples. Nós teríamos uma função onde ideia seria pegar a caixa e procurar o item nessa caixa. Se o item dentro da caixa analisada, for uma caixa, iriamos chamar a função novamente. Se for uma chave, então achamos! Veja o código:
+	
+	\begin{verbatim}
+		def procure_pela_chave(caixa):
+			for item in caixa:
+				if item.e_uma_caixa():
+					procure_pela_chave(item)
+				elif item.e_uma_chave():
+					print("Achei a chave")
+	\end{verbatim}
+	
+	Ambas as abordagens cumprem a mesma proposta, porém utilizando recursão ela se torna mais objetiva. Não há beneficios de desempenho no uso de recursão. O maior beneficio da recursão é a melhora do desempenho do programador!
+	
+	
 	\section{Caso base e caso recursivo}
+	
+	Como uma função recursiva chama a si mesma, é necessário cuidado para não acabar ficando preso em um loop infinito. Veja o caso abaixo:
+	
+	\begin{verbatim}
+		def regressiva(i):
+			print(i)
+			regressiva(i - 1)
+	\end{verbatim}
+	
+	
+	A função acima, fica se chamando infinitamente. Imagine que passamos i=3, teríamos: 3...2...1...0...-1...-2... e assim infinitamente. Isso porque nós não definimos o critério de parada da nossa função recursiva. As funções recursivas são divididas em duas partes: o caso-base e o caso recursivo: O caso recursivo é quando a função chama a si mesma. O caso-base é quando a função na chama a si mesma novamente, de forma a não gerar um loop infinito. Vamos ver a versão do código que vimos anteriormente com o caso-base:
+	
+	\begin{verbatim}
+		def regressiva(i):
+			print(i)
+			if i <= 1: #caso base
+				return
+			else:
+				regressiva(i - 1) # caso recursivo
+	\end{verbatim}
+	
+	
+	
+	
 	
 	\section{A pilha}
 	
+	Iniciaremos agora o conceito de callstack (pilha de chamada), que é bem importante para aprofundarmos em recursão. Mas antes precisamos entender o que é pilha. \\
+	
+	A pilha é uma estrutura de dados simples. Quando você insere um item, ele é colocado no topo da pilha. Quando você lê um item, lê apenas o item no topo da pilha e ele é retirado da lista. Logo, só teremos as operações de push (inserir) e pop (remover e ler)
+	
 	\subsection{A pilha de chamada}
 	
+	O computador usa uma pilha interna denominada "pilha de chamada". Vamos ver isso na prática com um exemplo simples:
+	
+	\begin{verbatim}
+		def sauda(nome):
+			print("Olá, " nome)
+			sauda2(nome)
+			print("Preparando para dar tchau)
+			tchau()		
+	\end{verbatim}
+	
+	A função acima irá chamar as duas outras funções abaixo:
+	
+	\begin{verbatim}
+		def sauda2(nome):
+			print("Como vai, " nome)
+	\end{verbatim}
+	
+	\begin{verbatim}
+		def tchau():
+			print("ok, tchau")
+	\end{verbatim}
+	
+	Vamos supor que nós façamos sauda("maggie"). O computador irá, primeiramente, alocar um caixa de memória para está chamada de função. Nesse processo, a variavel nome é setada para "maggie".
+	
+	\begin{center}
+		\includegraphics[width=6cm]{imagens/C3_funcao_sauda_pilha}
+	\end{center}
+	
+	
+	
+	Depois disso, imprimimos "ola, maggie" e então chamamos sauda2("maggie"). Novamente, nosso computador aloca uma caixa de memória para essa chamada de função
+	
+	\begin{center}
+		\includegraphics[width=6cm]{imagens/C3_funcao_sauda2_pilha}
+	\end{center}
+	
+
+	
+	
+	Note que nosso computador está usando uma pilha para essas caixas. A segunda caixa é adicionada encima da primeira.
+	
+	
+	Nós então imprimimos "como vai maggie" (vindo de sauda2) e então retornamos a chamada da função. Quando isso acontece, a caixa no topo da pilha é retirada.
+	
+	\begin{center}
+		\includegraphics[width=6cm]{imagens/C3_funcao_sauda2_retirada_pilha}
+	\end{center}
+	
+
+	
+	Agora que já utilizamos a função sauda2, estamos de volta a função sauda (que estava em estado de parcialmente completa), então podemos continuar de onde paramos. Primeiro será imprimido "preparando para dizer tchau" e então chamamos a função tchau \\
+	
+	Uma caixa para essa função é adicionado ao topo da pilha. 
+	
+	\begin{center}
+		\includegraphics[width=6cm]{imagens/C3_funcao_tchau_pilha}
+	\end{center}
+	
+
+	
+
+	Quando imprimirmos "ok, tchau!", retornará da chamada de função e estaremos de volta à função sauda. Nada mais é feito e poderemos sair da função sauda também.
+	
+
 	\subsection{A pilha de chamada com recursão}
+	
+	As funções recursivas também utilizam pilha de chamada! Vamos ver isso a partir de uma função que calcula o fatorial de um número x:
+	
+	\begin{verbatim}
+		def fat(x):
+			if x == 1:
+				return 1
+			else:
+				return x * fat(x - 1)
+	\end{verbatim}
+	
+	Vamos ver o que acontece com a pilha de chamada linha por linha ao passar fat(3)
+	
+	\begin{center}
+		\includegraphics[width=8cm]{imagens/C3_pilha_fatorial_3}
+	\end{center}
+	
+	
+	Agora, voltando ao exemplo das caixas, ao utilizar a forma recursiva para esse problema, teríamos algo no seguinte sentido:
+	
+	\begin{center}
+		\includegraphics[width=6cm]{imagens/C3_pilhas_caixas}
+	\end{center}
+	
+	
+	Perceba que o nosso monte de caixas é salvo na pilha, então começamos analisando a caixa A, que terá as caixas B e C, então partimos para a caixa B, para depois, posteriormente, partir para a C. A chamada da caixa B então ficará no topo. Na caixa B, temos a caixa D, então a caixa D ficará no topo. Como a caixa D não tem nada, haveria o retorno e já que na caixa D não tem nada e na caixa B só tinha a caixa D, haveria seu retorno também. A partir disso, só sobraria a chamada da caixa A, que partiria para a caixa C, que iria então para o topo da pilha de chamada e assim seguiria, até ser finalizado  \\
+	
+	
+	Usar pilha é bom, porém existe um custo: salvar toda essa informação pode ocupar muita memória. Cada uma das funções de chamada ocupa um pouco de memória e quando sua pilha está cheia, então é sinal que seu computador está salvando muita informação para muitas chamadas de funções. Para essa situação, existem duas opções
+	
+	\begin{itemize}
+		\item Reescrever o código utilizando loops.
+		\item Utilizar a recursão com cauda, que é uma tecnica avançada que não é suportada em todas as linguagens de programação.
+	\end{itemize}
+	
+	\section{Recapitulando}
+	
+	\begin{itemize}
+		\item Vimos que recursão acontece quando uma função chama a si mesma, sendo que temos o caso base, que é quando a função deve parar de chamar a si mesma
+		\item Vimos sobre a pilha de chamada (callstack). Em chamadas recursivas, cada chamada vai para o topo da pilha, em uma operação conhecida como push e cada chamada é retirada do topo com o pop
+		\item A pilha de chamada pode ficar muito grande e causar o que chamamos de stackoverflow
+	\end{itemize}
+	
+	\chapter{Quicksort}
+	
+	\section{Dividir para conquistar}
+	
+	Ao lidar com problemas, é possível que nos deparemos, ocasionalmente, com problemas que não podem ser resolvidos com algum algoritmo do nosso conhecimento. Dessa forma, existe uma gama de técnicas que podem nos auxiliar a encontrar uma solução, sendo a técnica "Dividir para conquistar" (DC) uma delas. \\
+	
+	Assim, ao lidar com um problema novo, poderemos nos perguntar "Será que é possível resolvê-lo usando a técnica dividir para conquistar?" \\
+	
+	\subsubsection{Exemplo 1 - Fazenda}
+	
+	Para entendermos o dividir para consquistar, vamos a um exemplo. Suponha que você seja um fazendeiro que tenha uma área de terra
+	
+	\begin{center}
+		\includegraphics[width=6cm]{imagens/C4_area_1680_640}
+	\end{center}
+
+	Você quer dividir sua fazenda em porções quadradas iguais, sendo que essas porções devem ter o maior tamanho possível. Assim, nenhuma das alternativas a seguir funcionará:
+	
+	
+	\begin{center}
+		\includegraphics[width=6cm]{imagens/C4_terreno_divisoes}
+	\end{center}
+	
+	Para encontrar o maior tamanho possível para os quadrados, usaremos a técnica de dividir para conquistar, que consiste em:
+	
+	\begin{enumerate}
+		\item Descobrir o caso-base, que deve ser o caso mais
+		\item Dividir ou diminuir o problema até que ele se torne o caso base
+	\end{enumerate}
+	
+	Precisamos então primeiro descobrir o caso base. No nosso contexto, o caso base seria quando um lado fosse o múltiplo do outro:
+	
+		
+	\begin{center}
+		\includegraphics[width=6cm]{imagens/C4_lados_multiplos}
+	\end{center}
+	
+
+	Assim, supondo que um lado tenha 50 metros e outro 25, conseguiriamos dois quadrados 25x25
+	
+	Agora, será necessário descobrir o caso recursivo. A cada recursão, iremos reduzir o nosso problema. Para isso começamos identificando os maiores quadrados que podemos utilizar. Veja abaixo:
+	
+		
+	\begin{center}
+		\includegraphics[width=6cm]{imagens/C4_maiores_quadrados}
+	\end{center}
+
+	
+	Note que, no nosso contexto, podemos ter dois quadrados 640x640 na fazenda e restaria uma porção de terra (640 x 400) a ser dividida. É ai que a irá entrar a recursividade. Iremos aplicar o mesmo algoritmo ao segmento que restou \\
+	
+		
+	\begin{center}
+		\includegraphics[width=6cm]{imagens/C4_area_a_ser_dividida1}
+	\end{center}
+	
+	
+	Aplicando novamente o algoritmo no novo segmento, o maior quadrado que obteremos será um 400x400, restando um segmento de 400x240
+	
+	\begin{center}
+		\includegraphics[width=6cm]{imagens/C4_restante1}
+	\end{center}
+	
+	\begin{center}
+		\includegraphics[width=6cm]{imagens/C4_area_a_ser_dividida_2}
+	\end{center}
+
+	
+	Aplicando novamente o algoritmo no segmento que restou (400 x 240), o maior quadrado que obteríamos seria um 240x240, restando um segmento de 240 x 160
+	
+	\begin{center}
+		\includegraphics[width=6cm]{imagens/C4_area_a_ser_dividida3}
+	\end{center} 
+	
+	Aplicando novamente o algoritmo no segmento restante (240 x 160), o maior quadrado que obteríamos seria um 160x160, restando um segmento de 160x80. Mas espera, chegamos no caso base, 80 é multiplo de 160!
+	
+	\begin{center}
+		\includegraphics[width=7cm]{imagens/C4_area_a_ser_dividida4}
+	\end{center} 
+	
+
+	
+	Agora, dividindo o segmento 160x80, obteriamos dois quadrados 80x80. Assim, para a fazenda original o maior quadrado que se pode utilizar é um 80x80
+	
+	\begin{center}
+		\includegraphics[width=6cm]{imagens/C4_divisao_80_80}
+	\end{center} 
+	
+	
+	É importante lembrar que o dividir para conquistar não é um simples algoritmo que você aplica em um problema, mas sim uma maneira de pensar sobre o problema.
+	
+	\subsubsection{Exemplo 2 - Array}
+	
+	Vamos a mais outro exemplo. Vamos dizer que nós tenhamos um array de números. O array [2,4,6]. Devemos somar seus números e retornar o valor total:
+	
+	\begin{verbatim}
+		def soma(lista):
+			total = 0
+			for x in lista:
+				total += x
+			return total
+		
+		print(soma([2,4,6]))
+	\end{verbatim}
+	
+	Isso pode ser feito em uma função recursiva. Para isso:
+	
+	\begin{itemize}
+		\item Passo 1: Descobrir o caso-base. Temos que entender qual é o array mais simples para se obter, que no caso será um array vazio ou um array com apenas 1 elemento. Veja a imagem abaixo:
+	
+	\end{itemize}
+	
+	\begin{center}
+		\includegraphics[width=6cm]{imagens/C4_caso_base_array_vazio}
+	\end{center} 
+	
+	\begin{itemize}
+		\item Passo 2: Devemos chegar mais perto de um array vazio em cada recursão
+	\end{itemize}
+	
+	Isso deverá ser feito para que cheguemos ao seguinte processo:
+	
+	
+	\begin{center}
+		\includegraphics[width=6cm]{imagens/C4_funcao_soma}
+	\end{center} 
+	
+	Em ambos os casos acima, o resultado é 12, porém na segunda versão, seguindo a recursividade, nós vamos diminuindo o tamanho do problema (é justamente o principio de dividir para conquistar) para então chegar ao resultado.
+	
+	Com isso, a função soma poderia funcionar da seguinte forma
+	
+	\begin{center}
+		\includegraphics[width=6cm]{imagens/C4_funcionamento_funcao_soma}
+	\end{center} 
+	
+	Com isso, veja o passo a passo da função soma utilizando o array [2, 4, 6]
+	
+	\begin{center}
+		\includegraphics[width=7.5cm]{imagens/C4_funcao_soma_passo_a_passo}
+	\end{center} 
+	
+
+
+	OBS: normalmente, para problemas que envolvem arrays, o caso base será o array com 1 elemento ou vazio.
+	
+	\section{Quicksort}
+	
+	Quicksort é um algoritmo de ordenação. Ele é bem mais rápido que o ordenação por seleção e é bastante utilizado. O algoritmo quicksort utiliza a estratégia de dividir para conquistar e é por isso que veremos sobre ele. \\
+	
+	Como podemos ordenar um array usando quicksort? Para começar, identificamos o caso-base. Sabemos que o quicksort usa a estratégia de dividir para conquistar, então seu caso-base, será um array com nenhum elemento ou com apenas 1. \\
+	
+	Quando for um array com dois elementos, será tranquilo também, pois será só trocar os elementos de lugar (suponha que temos [7, 1], só trocaríamos os dois de lugar) \\
+	
+	Ai, a partir de um array com 3 elementos que temos que pensar mais. Suponhamos que tivéssemos [33, 15, 10], aplicando a estratégia de dividir para conquistar, temos que quebrar esse array até chegar no caso base (array de nenhum ou nenhum elemento), sendo assim o quicksort seguirá a seguinte lógica: \\
+	
+	Primeiro escolhemos um elemento do array. Esse elemento será chamado de pivô (nesse momento, o pivô será o primeiro item do array), então, no nosso caso, o pivô é 33. \\
+	
+	Assim, iremos encontrar os elementos que são menores do que o pivô e também os elementos que são maiores
+	
+	\begin{center}
+		\includegraphics[width=6cm]{imagens/C4_quicksort_pivo}
+	\end{center} 
+	
+	O nome disso é PARTICIONAMENTO. Desse modo temos:
+	
+	\begin{itemize}
+		\item Um subarray contendo todos os números menores que o pivô
+		\item O pivô
+		\item Um subarray contendo os elementos maiores que pivô
+	\end{itemize}
+	
+	Os dois subarrays não estão ordenados, porém, vamos imaginar que eles tivessem ordenados:
+	
+	\begin{center}
+		\includegraphics[width=6cm]{imagens/C4_particionamento_quicksort}
+	\end{center} 
+	
+	Assim, poderíamos combiná-los desta forma: array esquerdo + pivô + array direito. Consequentemente teriamos um array ordenado. [10, 15] + [33] + [] = [10, 15, 33].
+	
+	E como poderíamos ordenar os subarrays? O caso-base do quicksort consegue ordenar arrays de dois elementos (array esquerdo) e também arrays com nenhuma elemento (array direito). Sendo assim, é aplicar o quicksort nos dois e juntar tudo, ai teremos o resultado \\
+	
+	\begin{verbatim}
+		quicksort([15, 10]) + [33] + quicksort([]) # resulta em [10, 15, 33]
+	\end{verbatim}
+	
+	E isso funciona com qualquer pivô. Suponhamos que tenhamos escolhido o 15 como pivô
+	
+	\begin{center}
+		\includegraphics[width=6cm]{imagens/C4_pivo_15}
+	\end{center} 
+	
+
+	
+	Ambos os arrays resultantes teriam apenas 1 elemento, e já sabemos o caso base disso. Logo, é bem simples de utilizarmos o quicksort para um array de 3 elementos. Os passos são:
+	
+	\begin{enumerate}
+		\item Escolha um pivô
+		\item Particione o array em dois subarrays, separando-os entre os elementos menores que o pivô e elementos maiores que o pivô
+		\item Execute o quicksort recursivamente em ambos os subarrays 
+	\end{enumerate}
+	
+	Mas e quando tivermos que lidar com um array de quatro elementos? Vamos colocar [33, 10, 15, 7] como exemplo. \\
+	
+	Vamos dizer que escolhemos o 33 como pivô.
+	
+	\begin{center}
+		\includegraphics[width=6cm]{imagens/C4_pivo_33}
+	\end{center} 
+	
+	
+	O array da esquerda contém três elementos e já sabemos como ordenar arrays de três elementos: executando o quicksort de maneira recursiva \\
+	
+	Sabendo ordenar arrays de 4 elementos, saberemos ordenar arrays com 5 elementos. Vamos supor que temos [3, 5, 2, 1, 4]
+	
+	Temos várias maneiras de particionar esse array:
+	
+
+	\begin{center}
+		\includegraphics[width=6cm]{imagens/C4_maneiras_particionar}
+	\end{center} 
+	
+	Note que todos os subarrays gerados tem de 0 a 4 elementos e já sabemos ordenar arrays de 0 ou 4 elementos, então não importa o pivô escolhido, basta aplicar o quicksort recursivamente nos arrays. \\
+	
+	Vamos supor que tenhamos escolhido o 5 como pivô:
+	
+	\begin{center}
+		\includegraphics[width=6cm]{imagens/C4_pivo_5}
+	\end{center} 
+
+	
+	Os subarrays são ordenados e então você os combina, obtendo um array ordenado. 
+	
+	Algo interessante de se notar é que aplicamos uma prova por indução, visto que, mostramos o funcionamento para o algoritmo para um array de 1 elemento, para outro de 2, outro de 3 e assim por diante. As provas por indução andam lado a lado com a estratégia de dividir para conquistar, visto que é a mesma lógica: pegar um problema e utilizar uma resolução partes menores do mesmo problema para mostrar a eficácia da solução no problema.
+		
+	Isso funciona com qualquer pivô. A lógica, portanto, é escolher o pivô, aplicar o quicksort nos subarrays para ir quebrando em arrays menores até que se chegue ao caso base (dividir para conquistar) e então juntar os arrays. Aqui está o código:
+	
+	\begin{verbatim}
+		def quicksort(array):
+			if len(array) < 2:
+				return array
+			else:
+				pivo = array[0]
+				menores = [i for i in array[1:] if i <= pivo]
+				maiores = [i for i in array[1:] if i > pivo]
+				return quicksort(menores) + [pivo] + quicksort(maiores)
+	\end{verbatim}
+	
+	Conforme podemos ver acima:
+	\begin{enumerate}
+		\item Base: arrays com 0 ou 1 elementos ja estão "ordenados"
+		\item Caso recursivo
+		\item Subarray de todos os elementos menores do que o pivô
+		\item Subarray de todos os elementos maiores que o pivô
+	\end{enumerate}
+	
+	\section{Notação BigO revisada}
+	
+	\begin{center}
+		\includegraphics[width=7.5cm]{imagens/C4_bigo_algoritmos}
+	\end{center} 
+	
+	
+	A imagem acima mostra um exemplo dos big Os de cada um dos algoritmos vistos até agora e uma estimativa de tempo, considerando que o computador usa 10 execuções por segundo \\
+	
+	Apesar do quicksort ter um Big O de
+	($n\log_{n}$), ele é um caso complicado, pois esse tempo de execução vale apenas para seu caso médio e seu melhor caso, no pior caso, ele poderá ter um tempo de O(n²), o que é tão lento quanto a ordenação por seleção
+	
+	\subsection{Mergesort x Quicksort}
+	
+	Um outro algoritmo de ordenação existente é mergesort, que possui SEMPRE o tempo de execução de $n\log_{n}$. Mas então, por que não utilizar o mergesort ao invés do quicksort? \\
+	
+	Uma forma didática de explicar isso é dando duas funções de exemplo:
+	
+	\begin{verbatim}
+		def imprime_itens(lista)
+			for item in lista:
+				print(item)
+	\end{verbatim}
+	
+	A função acima percorre uma lista e exibe os valores dela
+	
+	
+	\begin{verbatim}
+		from time import sleep
+		def imprime_itens2(lista):
+			for item in lista:
+				sleep(1)
+				print(item)
+	\end{verbatim}
+	
+	A função acima faz a mesma coisa da primeira, a diferença é que após exibir um elemento, é dada uma pausa de 1 segundo para então exibir o outro \\
+	
+	As duas funções percorrem a lista, ou seja, temos um O(n), porém elas levam o mesmo tempo? Não, a segunda é mais demorada por conta da pausa de 1 segundo. Na notação Big O, acontece que quando escrevemos algo, um O(n), por exemplo, estamos querendo dizer na prática:
+	
+	\begin{center}
+		\begin{Huge}
+			c * n
+		\end{Huge}
+	\end{center}
+	
+	A letra "c" é uma quantidade determinada de tempo que o seu algoritmo leva para ser executado. Ela é chamada de constante.Dessa forma, pode ser, por exemplo 10 millisegundos * n para a função imprimeitens e 1 segundo * n para a função imprimeitens2. \\
+	
+	Normalmente, ignoramos essa constante porque lidamos com algoritmos com tempo de execução BigO diferentes, ela não importará. Para provar isso, vamos ver o caso da pesquisa simples e pesquisa binária. Considere:
+	
+	\begin{center}
+		\includegraphics[width=6cm]{imagens/C4_busca_simples_binaria}
+	\end{center} 
+	
+	Vamos dizer que estamos realizando uma busca em uma lista com 4 bilhões de elementos. Observe o tempo de execução de ambos os algoritmos:
+	
+
+	
+	\begin{center}
+		\includegraphics[width=7cm]{imagens/C4_tempo_pesquisa_simples_binaria}
+	\end{center} 
+	
+	
+	
+	Portanto, mesmo a pesquisa simples tendo uma constante "c" bem menor que na pesquisa binária, isso não influencia quase nada no nosso resultado. \\
+	
+	 No entanto, conforme trouxemos anteriormente, haverá essa influencia caso os algoritmos possuam tempo de execução Big O iguais. Então, voltando para o mergesort e quicksort, o quicksort tem uma constante "c" menor do que a do mergesort então sendo o Big O desses algoritmos iguais ($n\log_{n}$, sendo que o quicksort será esse Big O nos seus melhores casos e casos médias, que acontece mais vezes), vale mais a pena utilizar o quicksort
+	
+	\subsection{Caso médio x Pior caso}
+	
+	Conforme já abordado, o desempenho do quicksort pode variar. Essa variação dependerá da escolha do pivô. Vamos colocar um exemplo em que selecionamos sempre o primeiro elemento como pivô e que executemos o quicksort em um array que já esteja ordenado:
+	
+	
+	\begin{center}
+		\includegraphics[width=7cm]{imagens/C4_pilha_chamada_8_quicksort}
+	\end{center} 
+
+	
+	
+	O quicksort não faz uma checagem para conferir se o array já está ordenado. Logo, ele tentará ordenar o array mesmo assim, conforme pode ser visto na imagem acima. Como ele não consegue divir o array (o lado esquerdo, como pode ser visto está sempre vazio), a sua pilha de chamadas fica extensa \\
+
+	
+	Agora, vamos dizer que escolhemos o termo central como pivô:
+	
+	\begin{center}
+		\includegraphics[width=7cm]{imagens/C4_pilha_chamada_4_quicksort}
+	\end{center} 
+	
+
+	
+	A pilha de chamada fica bem menor, pois ele consegue dividir o array e faz com que não precise fazer tantas chamadas recursivas \\
+	
+	O primeiro exemplo, representa o PIOR caso, enquanto o segundo representa o MELHOR caso. No pior caso, o tamanho da pilha de chamada é O(n) e no melhor caso O($\log_{n}$). Podemos obter o melhor caso de maneira consistente, contanto que sempre escolhamos um elemento aleatório como pivô e não sempre o primeiro elemento ou o elemento central, pois isso nos faz reduzir a probabilidade de escolher repetidamente pivôs que produzam partições muito desbalanceadas, assim como aconteceu no exemplo do PIOR caso, onde escolhemos continuamente o primeiro elemento como pivô em um array já ordenado \\
+	
+	Um detalhe que é necessário ser falado é que, após escolher  o pivô, precisamos percorrer o array para montar o subarray da esquerda e da direita. Logo, a cada execução da recursão temos um O(n). Dessa forma, no pior caso, nós teriamos um O(n) * O(n), que resultaria em um O(n²), pois teríamos de percorrer o array "n" vezes (já vimos que no pior caso, o tamanho da pilha de chamada é n)
+	
+	
+	\begin{center}
+		\includegraphics[width=7cm]{imagens/C4_pivos_ordenados}
+	\end{center} 
+
+	No melhor caso, acontece o mesmo, mas a diferença é que a pilha de chamada é O(logn), sendo então, temos O(n) * O(logn), resultando em O(nlogn)
+		
+	\section{Recapitulando}
+	
+	\begin{itemize}
+		\item Vimos sobre o método dividir para conquistar, que consiste em um método onde há a quebra de um problema em problemas cada vez menores para então chegarmos à solução
+		\item Vimos sobre o quicksort, que é um algoritmo que tem a aplicação do método dividir para conquistar a partir da seleção de um pivô e a partir disso há a divisão em arrays com elementos menores que o pivô e maiores que o pivô. Também vimos que o pivô  influencia no Big O do algoritmo (escolha um elemento aleatório sempre!)
+		\item Vimos também que o Big O é influenciado por uma vaŕiavel C, uma constante. Ela é relevante só em alguns casos onde o Big O dos algoritmos são iguais. É por isso que compensa mais o quicksort que o mergesort
+	\end{itemize}
+	
+	\chapter{Tabelas hash}
+	
+	\section{Utilização}
+	\subsection{Usando tabelas hash para pesquisas}
+	
+	\subsection{Evitando entradas duplicadas}
+	
+	\subsection{Utilizando tabelas hash como cache}
+	
+	\subsection{Recapitulando}
+	
+	\section{Colisões}
+	
+	\section{Desempenho}
+	\subsection{Fator carga}
+	\subsection{Uma boa função hash}
 	
 	\section{Recapitulando}
 	

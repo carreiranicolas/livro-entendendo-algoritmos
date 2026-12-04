@@ -1,0 +1,7 @@
+A pesquisa binária também é um algoritmo de dividir para conquistar. Qual seu caso-base e seu caso recursivo?
+
+
+R: Caso base é até que reste apenas 1 elemento ou então que seja o elemento seja igual ao elemento procurado. O caso recursivo é dividir o array pela metade e executa a pesquisa binaria na outra metade
+
+
+(CORRETO)
